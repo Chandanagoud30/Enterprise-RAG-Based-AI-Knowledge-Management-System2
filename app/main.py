@@ -43,3 +43,12 @@ def chat(request: ChatRequest, x_api_key: str | None = Header(default=None)):
 def list_documents(x_api_key: str | None = Header(default=None)):
     verify_key(x_api_key)
     return {"documents": service.store.list_documents()}
+
+
+@app.get("/")
+def home():
+    return {
+        "message": "Enterprise RAG-Based AI Knowledge Management System",
+        "status": "running",
+        "docs": "/docs"
+    }
